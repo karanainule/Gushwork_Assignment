@@ -2,6 +2,7 @@ const header = document.getElementById('siteHeader');
 const menuToggle = document.getElementById('menuToggle');
 const nav = document.getElementById('primaryNav');
 
+// Sticky header shadow after initial scroll offset.
 function onScroll() {
   if (!header) return;
   header.classList.toggle('scrolled', window.scrollY > 8);
@@ -17,6 +18,7 @@ function closeMenu() {
   nav.setAttribute('aria-hidden', 'true');
 }
 
+// Mobile navigation: toggle, close on selection, outside click, and Escape.
 if (menuToggle && nav) {
   nav.setAttribute('aria-hidden', window.innerWidth <= 900 ? 'true' : 'false');
 
@@ -65,6 +67,7 @@ const heroCarousel = document.getElementById('heroCarousel');
 const heroButtons = Array.from(document.querySelectorAll('[data-carousel="hero"]'));
 let heroIndex = 0;
 
+// Sync current hero slide, thumb state, and control availability.
 function updateHero() {
   if (!heroTrack || heroSlides.length === 0) return;
 
@@ -83,6 +86,7 @@ function updateHero() {
 }
 
 if (heroTrack && heroSlides.length > 0) {
+  // Carousel arrow controls.
   heroButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (heroSlides.length <= 1) return;
@@ -106,6 +110,7 @@ if (heroTrack && heroSlides.length > 0) {
 
   let startX = 0;
   if (heroCarousel) {
+    // Swipe support for touch devices.
     heroCarousel.addEventListener('touchstart', (event) => {
       startX = event.touches[0].clientX;
     }, { passive: true });
@@ -179,6 +184,7 @@ const processPrev = document.getElementById('processPrev');
 const processNext = document.getElementById('processNext');
 let processIndex = 0;
 
+// Render active process tab details and selected state.
 function renderProcess() {
   if (!tabsWrap || !processTitle || !processDesc || !processBullets || !processImage) return;
 
@@ -195,6 +201,7 @@ function renderProcess() {
 }
 
 if (tabsWrap) {
+  // Initialize process tabs from data config.
   processData.forEach((item, idx) => {
     const btn = document.createElement('button');
     btn.className = `tab-btn${idx === 0 ? ' active' : ''}`;
@@ -212,6 +219,7 @@ if (tabsWrap) {
 }
 
 if (processPrev && processNext) {
+  // Adjacent step controls.
   processPrev.addEventListener('click', () => {
     processIndex = (processIndex - 1 + processData.length) % processData.length;
     renderProcess();
@@ -228,6 +236,7 @@ const industryPrev = document.getElementById('industryPrev');
 const industryNext = document.getElementById('industryNext');
 
 if (industryGrid && industryPrev && industryNext) {
+  // Horizontal card row navigation.
   industryPrev.addEventListener('click', () => {
     industryGrid.scrollBy({ left: -420, behavior: 'smooth' });
   });
@@ -245,6 +254,7 @@ const brochureEmailInput = document.getElementById('brochureEmail');
 const brochureSubmitBtn = document.getElementById('brochureSubmitBtn');
 let lastFocusedElement = null;
 
+// Enable brochure CTA only after a valid email is entered.
 function setBrochureSubmitState() {
   if (!brochureEmailInput || !brochureSubmitBtn) return;
   const isValid = brochureEmailInput.validity.valid && brochureEmailInput.value.trim().length > 0;
@@ -262,6 +272,7 @@ function openBrochureModal() {
   }
 }
 
+// Restore interaction state when modal closes.
 function closeBrochureModal() {
   if (!brochureModalBackdrop) return;
   brochureModalBackdrop.hidden = true;
@@ -297,6 +308,7 @@ if (brochureEmailInput) {
 }
 
 if (brochureModalForm) {
+  // Stub submit flow: close after basic validation.
   brochureModalForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!brochureEmailInput || !brochureEmailInput.validity.valid) return;
@@ -316,6 +328,7 @@ const callModalClose = document.getElementById('callModalClose');
 const callModalForm = document.getElementById('callModalForm');
 const callFullName = document.getElementById('callFullName');
 
+// Call-back modal open helper.
 function openCallModal() {
   if (!callModalBackdrop) return;
   lastFocusedElement = document.activeElement;
@@ -356,6 +369,7 @@ if (callModalBackdrop) {
 }
 
 if (callModalForm) {
+  // Stub submit flow: close modal after form submit.
   callModalForm.addEventListener('submit', (event) => {
     event.preventDefault();
     closeCallModal();
